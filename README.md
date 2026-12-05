@@ -51,11 +51,15 @@ The supplied hardware photo shows the ReSpeaker board marked “Circular Array f
 
 <img src="docs/images/hardware-setup.jpg" alt="Raspberry Pi with Seeed Voice Accessory HAT connected by ribbon cable to the six-microphone ReSpeaker circular array" width="600">
 
-The following photos show the ring illuminated in purple and blue on the actual project hardware.
+The following photos show the ring illuminated in purple, blue, red, and green on the actual project hardware.
 
 | Purple LEDs | Blue LEDs |
 | --- | --- |
 | ![Actual ReSpeaker LED ring illuminated purple](docs/images/led-purple.jpg) | ![Actual ReSpeaker LED ring illuminated blue](docs/images/led-blue.jpg) |
+
+| Red LEDs | Green LEDs |
+| --- | --- |
+| ![Actual ReSpeaker LED ring illuminated red](docs/images/led-red.jpg) | ![Actual ReSpeaker LED ring illuminated green](docs/images/led-green.jpg) |
 
 ### Hardware and software
 
