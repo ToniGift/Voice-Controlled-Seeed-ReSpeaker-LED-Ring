@@ -1,26 +1,126 @@
-Pixel Ring
-==========
+# Voice-Controlled ReSpeaker LED Ring
 
-[![Build Status](https://travis-ci.org/respeaker/pixel_ring.svg?branch=master)](https://travis-ci.org/respeaker/pixel_ring)
-[![Pypi](https://img.shields.io/pypi/v/pixel_ring.svg)](https://pypi.python.org/pypi/pixel_ring)
+Control a ReSpeaker LED ring using spoken color names and lighting commands. The main application is [`python color_detector.py`](<python color_detector.py>); the `pixel_ring/` directory contains the supporting hardware library.
 
+The project is written in **Python**. The color detector recognizes spoken color names through a microphone.
 
-The library is for pixel ring based on APA102, ReSpeaker series pixel ring.
+## How it works
 
-## Hardware
-+ ReSpeaker 4 Mic Array or ReSpeaker V2
-+ ReSpeaker V2
-+ ReSpeaker USB 6+1 Mic Array
-+ ReSpeaker USB 4 Mic Array
+1. The application starts with the LED ring set to blue.
+2. It listens through the default microphone at 16 kHz, adjusting for ambient noise before each command.
+3. SpeechRecognition sends captured audio to Google's speech recognition service and returns text. An internet connection is required.
+4. The script matches the text to a color or effect command and controls the LEDs through the bundled library.
+5. Effects run in a background thread so the script can continue listening.
 
-## Get started
+## Voice commands
+
+| Say | Action |
+| --- | --- |
+| `red`, `green`, or another supported color | Stop the active effect and set a solid color |
+| `off` | Stop the active effect and turn the lights off |
+| `blink` | Blink the current color |
+| `blink blue` | Set the current color to blue and blink it |
+| `blink all` | Cycle through all supported colors with off intervals |
+| `spin` | Start the spinning effect using the current color |
+| `spin green` | Start the spinning effect using green |
+| `stop` | Stop the effect and restore the current solid color |
+
+Supported colors: **red, green, blue, yellow, purple, orange, white, pink, and cyan**. The `off` command sets all RGB values to zero.
+
+Effects continue until another command changes or stops them. Saying `stop` keeps the application listening. Press **Ctrl+C** in the terminal to exit and turn the ring off.
+
+### Spinning behavior
+
+The script attempts to move a single light around a 12-LED ring using `set_pixel()` and `show()`. The bundled `PixelRing` wrapper does not expose `set_pixel()`, so the script falls back to rapidly flashing the whole ring in the selected color. A moving single-LED effect requires a compatible per-LED interface.
+
+## Requirements
+
+### Original project setup
+
+The original March 2025 project used a **Raspberry Pi 4**, a **Seeed ReSpeaker Circular Array with 6 microphones**, and a **Voice Accessory HAT**. The HAT sits on the Pi's GPIO header, and a flat ribbon cable connects it to the microphone array. The array has 12 RGB LEDs around its perimeter.
+
+The setup discussion specified the OS image `2021-05-07-raspios-buster-armhf-lite-respeaker.img` and a monitor, keyboard, and mouse. This records the historical setup; Raspberry Pi 5 compatibility has not been verified for this project.
+
+### Project photos
+
+The supplied hardware photo shows the ReSpeaker board marked “Circular Array for Voice Accessory HAT with 6 Microphones,” connected to the HAT mounted above the Raspberry Pi.
+
+<img src="docs/images/hardware-setup.jpg" alt="Raspberry Pi with Seeed Voice Accessory HAT connected by ribbon cable to the six-microphone ReSpeaker circular array" width="600">
+
+The following photos show the ring illuminated in purple and blue on the actual project hardware.
+
+| Purple LEDs | Blue LEDs |
+| --- | --- |
+| ![Actual ReSpeaker LED ring illuminated purple](docs/images/led-purple.jpg) | ![Actual ReSpeaker LED ring illuminated blue](docs/images/led-blue.jpg) |
+
+### Hardware and software
+
+- Python 3.6 or newer for the application's f-string syntax. Compatibility with a particular Python version also depends on the installed hardware and audio packages.
+- A ReSpeaker board with an LED ring, or compatible APA102 hardware.
+- An available microphone input.
+- Internet access for Google speech recognition.
+- For SPI-connected hardware, an enabled SPI interface and access to the SPI device.
+
+The supporting library includes drivers for ReSpeaker 4 Mic Array for Raspberry Pi, ReSpeaker V2, ReSpeaker USB 6+1 Mic Array, and ReSpeaker USB 4 Mic Array. Setup varies by board.
+
+**Current script configuration:** `ring = pixel_ring.PixelRing()` creates the APA102/SPI controller directly. The package also provides an automatically selected controller as `pixel_ring.pixel_ring`, which tries USB drivers before falling back to SPI. The application currently creates the SPI controller explicitly.
+
+Some boards require LED power to be enabled separately. See the board-specific scripts in `examples/` for GPIO power setup.
+
+## Installation
+
+On the machine connected to the hardware, open a terminal in this project directory and run:
+
+```bash
+python3 -m pip install -e .
+python3 -m pip install SpeechRecognition PyAudio numpy
 ```
-git clone --depth 1 https://github.com/respeaker/pixel_ring.git
-cd pixel_ring
-pip install -U -e .
-python examples/respeaker_4mic_array.py
+
+The first command installs the local hardware library and its `spidev` and `pyusb` dependencies. The second installs the additional packages imported by the voice-control script. NumPy is imported but is not currently used in the script's logic.
+
+PyAudio requires PortAudio support. If installation fails, install the PortAudio runtime/development packages and Python development tools for your operating system, then retry.
+
+`requirements.txt` currently lists only the hardware-library dependencies, so installing it alone does not provide all application dependencies.
+
+## Run
+
+From the project directory:
+
+```bash
+python3 "python color_detector.py"
 ```
 
+The filename includes the word `python` and a space, so keep the quotes around it. If your Python 3 executable is named `python`, use that command instead of `python3`.
 
-## Credits
-+ [APA102_Pi](https://github.com/tinue/APA102_Pi)
+Wait for the prompt, then say **"red"**, **"blink blue"**, or another command. The script uses the system's default input device; select the intended microphone before starting.
+
+## Project structure
+
+| Path | Purpose |
+| --- | --- |
+| `python color_detector.py` | Main application: speech recognition, command matching, and lighting effects |
+| `pixel_ring/__init__.py` | Exposes controllers and selects a default USB or SPI device |
+| `pixel_ring/apa102_pixel_ring.py` | High-level APA102 ring controller and animation handling |
+| `pixel_ring/apa102.py` | Low-level APA102 LED driver using SPI |
+| `pixel_ring/usb_pixel_ring_v1.py` | ReSpeaker USB 6+1 Mic Array LED driver |
+| `pixel_ring/usb_pixel_ring_v2.py` | ReSpeaker USB 4 Mic Array LED driver |
+| `pixel_ring/pattern.py` | Echo-style and Google Home-style animations |
+| `pixel_ring/pixel_ring.py` | Placeholder interface with empty methods |
+| `examples/` | Library examples and board-specific power setup |
+| `docs/images/` | Hardware photographs and project illustrations |
+| `setup.py` | Library package metadata and installation dependencies |
+| `requirements.txt` | Hardware-library dependency list |
+| `tests/` | Placeholder test; actual hardware behavior is not covered |
+
+## Troubleshooting
+
+- **No speech detected:** the script timed out waiting for speech. Wait for the next prompt and try again.
+- **Could not understand audio:** move closer to the microphone, reduce background noise, and repeat the command.
+- **Could not request results:** check internet access and availability of the speech recognition service.
+- **Microphone unavailable:** check the default recording device, audio permissions, and PyAudio installation.
+- **SPI or LED initialization error:** check the selected controller, SPI configuration, wiring, device permissions, and board-specific LED power setup.
+- **Spin flashes the whole ring:** this is the fallback when individual LED control is unavailable.
+
+## Credits and license
+
+The bundled library is based on [ReSpeaker Pixel Ring](https://github.com/respeaker/pixel_ring). The APA102 driver credits [APA102_Pi](https://github.com/tinue/APA102_Pi). The library's package metadata declares the **GNU General Public License v2 (GPLv2)**.
