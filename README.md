@@ -37,15 +37,15 @@ The script attempts to move a single light around a 12-LED ring using `set_pixel
 
 ## Requirements
 
-### Original project setup
+### Hardware setup
 
-The original March 2025 project used a **Raspberry Pi 4**, a **Seeed ReSpeaker Circular Array with 6 microphones**, and a **Voice Accessory HAT**. The HAT sits on the Pi's GPIO header, and a flat ribbon cable connects it to the microphone array. The array has 12 RGB LEDs around its perimeter.
+This project uses a **Raspberry Pi 4**, a **Seeed ReSpeaker Circular Array with 6 microphones**, and a **Voice Accessory HAT**. The HAT sits on the Pi's GPIO header, and a flat ribbon cable connects it to the microphone array. The array has 12 RGB LEDs around its perimeter.
 
-The setup discussion specified the OS image `2021-05-07-raspios-buster-armhf-lite-respeaker.img` and a monitor, keyboard, and mouse. This records the historical setup; Raspberry Pi 5 compatibility has not been verified for this project.
+The Raspberry Pi runs Raspberry Pi OS with ReSpeaker audio drivers. Connect a monitor, keyboard, and mouse for local setup, or use SSH for remote access.
 
 ### Project photos
 
-The supplied hardware photo shows the ReSpeaker board marked “Circular Array for Voice Accessory HAT with 6 Microphones,” connected to the HAT mounted above the Raspberry Pi.
+The hardware setup below shows the six-microphone ReSpeaker circular array connected to the Voice Accessory HAT mounted above the Raspberry Pi.
 
 <img src="docs/images/hardware-setup.jpg" alt="Raspberry Pi with Seeed Voice Accessory HAT connected by ribbon cable to the six-microphone ReSpeaker circular array" width="600">
 
