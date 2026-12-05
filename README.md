@@ -1,5 +1,9 @@
 # Voice-Controlled ReSpeaker LED Ring
 
+![Project overview: voice commands are recognized as text, processed by Python on a Raspberry Pi 4, and used to change the ReSpeaker LED ring color](docs/images/project-overview.png)
+
+*AI-generated illustration of the project workflow. Actual hardware photographs appear below.*
+
 Control a ReSpeaker LED ring using spoken color names and lighting commands. The main application is [`python color_detector.py`](<python color_detector.py>); the `pixel_ring/` directory contains the supporting hardware library.
 
 The project is written in **Python**. The color detector recognizes spoken color names through a microphone.
