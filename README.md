@@ -41,7 +41,7 @@ The script attempts to move a single light around a 12-LED ring using `set_pixel
 
 This project uses a **Raspberry Pi 4**, a **Seeed ReSpeaker Circular Array with 6 microphones**, and a **Voice Accessory HAT**. The HAT sits on the Pi's GPIO header, and a flat ribbon cable connects it to the microphone array. The array has 12 RGB LEDs around its perimeter.
 
-The Raspberry Pi runs Raspberry Pi OS with ReSpeaker audio drivers. Connect a monitor, keyboard, and mouse for local setup, or use SSH for remote access.
+The Raspberry Pi runs Raspberry Pi OS with the [`seeed-voicecard` audio drivers](https://github.com/ToniGift/seeed-voicecard). This project uses that fork for microphone support and the bundled `pixel_ring` Python library for LED control. Connect a monitor, keyboard, and mouse for local setup, or use SSH for remote access.
 
 ### Project photos
 
@@ -136,4 +136,4 @@ Wait for the prompt, then say **"red"**, **"blink blue"**, or another command. T
 
 ## Credits and license
 
-The bundled library is based on [ReSpeaker Pixel Ring](https://github.com/respeaker/pixel_ring). The APA102 driver credits [APA102_Pi](https://github.com/tinue/APA102_Pi). The library's package metadata declares the **GNU General Public License v2 (GPLv2)**.
+Microphone support uses [ToniGift/seeed-voicecard](https://github.com/ToniGift/seeed-voicecard), a fork of [respeaker/seeed-voicecard](https://github.com/respeaker/seeed-voicecard). The bundled LED library is based on [ReSpeaker Pixel Ring](https://github.com/respeaker/pixel_ring). The APA102 driver credits [APA102_Pi](https://github.com/tinue/APA102_Pi). The LED library's package metadata declares the **GNU General Public License v2 (GPLv2)**.
