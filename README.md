@@ -1,17 +1,17 @@
-# Voice-Controlled ReSpeaker LED Ring
+# Voice-Controlled Seeed ReSpeaker LED Ring
 
-![Project overview: voice commands are recognized as text, processed by Python on a Raspberry Pi 4, and used to change the ReSpeaker LED ring color](docs/images/project-overview.png)
+![Project overview: voice commands are recognized as text, processed by Python on a Raspberry Pi 4, and used to change the Seeed ReSpeaker LED ring color](docs/images/project-overview.png)
 
-Control a ReSpeaker LED ring using spoken color names and lighting commands. The main application is [`python color_detector.py`](<python color_detector.py>); the `pixel_ring/` directory contains the supporting hardware library.
+Control a Seeed ReSpeaker LED ring using spoken color names and lighting commands. The main application is [`python color_detector.py`](<python color_detector.py>); the `pixel_ring/` directory contains the supporting hardware library.
 
 The project is written in **Python**. The color detector recognizes spoken color names through a microphone.
 
 ## How it works
 
-1. The application starts with the LED ring set to blue.
-2. It listens through the default microphone at 16 kHz, adjusting for ambient noise before each command.
+1. The application starts with the Seeed ReSpeaker LED ring set to blue.
+2. It listens through the default microphone at 16 kHz, using `seeed-voicecard` for the Seeed ReSpeaker audio input and adjusting for ambient noise before each command.
 3. SpeechRecognition sends captured audio to Google's speech recognition service and returns text. An internet connection is required.
-4. The script matches the text to a color or effect command and controls the LEDs through the bundled library.
+4. The script matches the text to a color or effect command and controls the LEDs through `pixel_ring`.
 5. Effects run in a background thread so the script can continue listening.
 
 ## Voice commands
@@ -39,15 +39,15 @@ The script attempts to move a single light around a 12-LED ring using `set_pixel
 
 ### Hardware setup
 
-This project uses a **Raspberry Pi 4**, a **Seeed ReSpeaker Circular Array with 6 microphones**, and a **Voice Accessory HAT**. The HAT sits on the Pi's GPIO header, and a flat ribbon cable connects it to the microphone array. The array has 12 RGB LEDs around its perimeter.
+This project uses a **Raspberry Pi 4**, a **Seeed ReSpeaker Circular Array with 6 microphones**, and a **Seeed Voice Accessory HAT**. The HAT sits on the Pi's GPIO header, and a flat ribbon cable connects it to the microphone array. The array has 12 RGB LEDs around its perimeter.
 
-The Raspberry Pi runs Raspberry Pi OS with the [`seeed-voicecard` audio drivers](https://github.com/ToniGift/seeed-voicecard). This project uses that fork for microphone support and the bundled `pixel_ring` Python library for LED control. Connect a monitor, keyboard, and mouse for local setup, or use SSH for remote access.
+The Raspberry Pi runs Raspberry Pi OS with the [`seeed-voicecard` audio drivers](https://github.com/ToniGift/seeed-voicecard). The `seeed-voicecard` fork provides microphone support; the bundled `pixel_ring` Python library controls the LEDs. Connect a monitor, keyboard, and mouse for local setup, or use SSH for remote access.
 
 ### Project photos
 
-The hardware setup below shows the six-microphone ReSpeaker circular array connected to the Voice Accessory HAT mounted above the Raspberry Pi.
+The hardware setup below shows the six-microphone Seeed ReSpeaker circular array connected to the Voice Accessory HAT mounted above the Raspberry Pi.
 
-<img src="docs/images/hardware-setup.jpg" alt="Raspberry Pi with Seeed Voice Accessory HAT connected by ribbon cable to the six-microphone ReSpeaker circular array" width="600">
+<img src="docs/images/hardware-setup.jpg" alt="Raspberry Pi with Seeed Voice Accessory HAT connected by ribbon cable to the six-microphone Seeed ReSpeaker circular array" width="600">
 
 ### One ring, six colors
 
@@ -55,26 +55,26 @@ Speak a color and watch the ring respond. These photographs show six color outpu
 
 <table>
   <tr>
-    <td align="center" width="33%"><strong>Purple</strong><br><img src="docs/images/led-purple.jpg" alt="ReSpeaker LED ring glowing purple" width="240" height="400"><br><code>Say: purple</code></td>
-    <td align="center" width="33%"><strong>Blue</strong><br><img src="docs/images/led-blue.jpg" alt="ReSpeaker LED ring glowing blue" width="240" height="400"><br><code>Say: blue</code></td>
-    <td align="center" width="33%"><strong>Red</strong><br><img src="docs/images/led-red.jpg" alt="ReSpeaker LED ring glowing red" width="240" height="400"><br><code>Say: red</code></td>
+    <td align="center" width="33%"><strong>Purple</strong><br><img src="docs/images/led-purple.jpg" alt="Seeed ReSpeaker LED ring glowing purple" width="240" height="400"><br><code>Say: purple</code></td>
+    <td align="center" width="33%"><strong>Blue</strong><br><img src="docs/images/led-blue.jpg" alt="Seeed ReSpeaker LED ring glowing blue" width="240" height="400"><br><code>Say: blue</code></td>
+    <td align="center" width="33%"><strong>Red</strong><br><img src="docs/images/led-red.jpg" alt="Seeed ReSpeaker LED ring glowing red" width="240" height="400"><br><code>Say: red</code></td>
   </tr>
   <tr>
-    <td align="center" width="33%"><strong>Green</strong><br><img src="docs/images/led-green.jpg" alt="ReSpeaker LED ring glowing green" width="240" height="400"><br><code>Say: green</code></td>
-    <td align="center" width="33%"><strong>Orange</strong><br><img src="docs/images/led-orange.jpg" alt="ReSpeaker LED ring glowing warm amber-orange" width="240" height="400"><br><code>Say: orange</code></td>
-    <td align="center" width="33%"><strong>White</strong><br><img src="docs/images/led-white.jpg" alt="ReSpeaker LED ring glowing white with a pink-purple cast in the photograph" width="240" height="400"><br><code>Say: white</code></td>
+    <td align="center" width="33%"><strong>Green</strong><br><img src="docs/images/led-green.jpg" alt="Seeed ReSpeaker LED ring glowing green" width="240" height="400"><br><code>Say: green</code></td>
+    <td align="center" width="33%"><strong>Orange</strong><br><img src="docs/images/led-orange.jpg" alt="Seeed ReSpeaker LED ring glowing warm amber-orange" width="240" height="400"><br><code>Say: orange</code></td>
+    <td align="center" width="33%"><strong>White</strong><br><img src="docs/images/led-white.jpg" alt="Seeed ReSpeaker LED ring glowing white with a pink-purple cast in the photograph" width="240" height="400"><br><code>Say: white</code></td>
   </tr>
 </table>
 
 ### Hardware and software
 
 - Python 3.6 or newer for the application's f-string syntax. Compatibility with a particular Python version also depends on the installed hardware and audio packages.
-- A ReSpeaker board with an LED ring, or compatible APA102 hardware.
+- A Seeed ReSpeaker board with an LED ring, or compatible APA102 hardware.
 - An available microphone input.
 - Internet access for Google speech recognition.
 - For SPI-connected hardware, an enabled SPI interface and access to the SPI device.
 
-The supporting library includes drivers for ReSpeaker 4 Mic Array for Raspberry Pi, ReSpeaker V2, ReSpeaker USB 6+1 Mic Array, and ReSpeaker USB 4 Mic Array. Setup varies by board.
+The supporting library includes drivers for Seeed ReSpeaker 4 Mic Array for Raspberry Pi, Seeed ReSpeaker V2, Seeed ReSpeaker USB 6+1 Mic Array, and Seeed ReSpeaker USB 4 Mic Array. Setup varies by board.
 
 **Current script configuration:** `ring = pixel_ring.PixelRing()` creates the APA102/SPI controller directly. The package also provides an automatically selected controller as `pixel_ring.pixel_ring`, which tries USB drivers before falling back to SPI. The application currently creates the SPI controller explicitly.
 
@@ -82,7 +82,9 @@ Some boards require LED power to be enabled separately. See the board-specific s
 
 ## Installation
 
-On the machine connected to the hardware, open a terminal in this project directory and run:
+First configure the microphone using the instructions in [ToniGift/seeed-voicecard](https://github.com/ToniGift/seeed-voicecard). If the Raspberry Pi OS image already includes working `seeed-voicecard` drivers, use that existing installation. Enable SPI for LED control and select the Seeed ReSpeaker microphone as the default recording device.
+
+Then open a terminal in this project directory and install the Python application dependencies:
 
 ```bash
 python3 -m pip install -e .
@@ -115,8 +117,8 @@ Wait for the prompt, then say **"red"**, **"blink blue"**, or another command. T
 | `pixel_ring/__init__.py` | Exposes controllers and selects a default USB or SPI device |
 | `pixel_ring/apa102_pixel_ring.py` | High-level APA102 ring controller and animation handling |
 | `pixel_ring/apa102.py` | Low-level APA102 LED driver using SPI |
-| `pixel_ring/usb_pixel_ring_v1.py` | ReSpeaker USB 6+1 Mic Array LED driver |
-| `pixel_ring/usb_pixel_ring_v2.py` | ReSpeaker USB 4 Mic Array LED driver |
+| `pixel_ring/usb_pixel_ring_v1.py` | Seeed ReSpeaker USB 6+1 Mic Array LED driver |
+| `pixel_ring/usb_pixel_ring_v2.py` | Seeed ReSpeaker USB 4 Mic Array LED driver |
 | `pixel_ring/pattern.py` | Echo-style and Google Home-style animations |
 | `pixel_ring/pixel_ring.py` | Placeholder interface with empty methods |
 | `examples/` | Library examples and board-specific power setup |
@@ -130,10 +132,10 @@ Wait for the prompt, then say **"red"**, **"blink blue"**, or another command. T
 - **No speech detected:** the script timed out waiting for speech. Wait for the next prompt and try again.
 - **Could not understand audio:** move closer to the microphone, reduce background noise, and repeat the command.
 - **Could not request results:** check internet access and availability of the speech recognition service.
-- **Microphone unavailable:** check the default recording device, audio permissions, and PyAudio installation.
+- **Microphone unavailable:** check the `seeed-voicecard` driver installation, default recording device, audio permissions, and PyAudio installation.
 - **SPI or LED initialization error:** check the selected controller, SPI configuration, wiring, device permissions, and board-specific LED power setup.
 - **Spin flashes the whole ring:** this is the fallback when individual LED control is unavailable.
 
 ## Credits and license
 
-Microphone support uses [ToniGift/seeed-voicecard](https://github.com/ToniGift/seeed-voicecard), a fork of [respeaker/seeed-voicecard](https://github.com/respeaker/seeed-voicecard). The bundled LED library is based on [ReSpeaker Pixel Ring](https://github.com/respeaker/pixel_ring). The APA102 driver credits [APA102_Pi](https://github.com/tinue/APA102_Pi). The LED library's package metadata declares the **GNU General Public License v2 (GPLv2)**.
+Audio input uses [ToniGift/seeed-voicecard](https://github.com/ToniGift/seeed-voicecard), a fork of [respeaker/seeed-voicecard](https://github.com/respeaker/seeed-voicecard). The bundled LED library is based on [Seeed ReSpeaker Pixel Ring](https://github.com/respeaker/pixel_ring). The APA102 driver credits [APA102_Pi](https://github.com/tinue/APA102_Pi). The library's package metadata declares the **GNU General Public License v2 (GPLv2)**.
