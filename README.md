@@ -39,9 +39,21 @@ The script attempts to move a single light around a 12-LED ring using `set_pixel
 
 ### Hardware setup
 
+![Seeed Studio ReSpeaker 6-Mic Circular Array Kit: microphone array, Voice Accessory HAT, and ribbon cable](docs/images/seeed-respeaker-6mic-kit.png)
+
+Hardware image: Seeed Studio, from the [official six-microphone kit documentation](https://wiki.seeedstudio.com/ReSpeaker_6-Mic_Circular_Array_kit_for_Raspberry_Pi/), used unchanged under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+
+| Component | Purpose |
+| --- | --- |
+| Raspberry Pi 4 with microSD card and suitable power supply | Runs Python and the audio drivers |
+| Seeed ReSpeaker 6-Mic Circular Array | Captures voice and displays colors through its 12 RGB LEDs |
+| Seeed Voice Accessory HAT | Connects the microphone array to the Raspberry Pi GPIO header |
+| Flat ribbon cable | Connects the circular array to the HAT |
+| Internet connection | Provides access to Google speech recognition |
+
 This project uses a **Raspberry Pi 4**, a **Seeed ReSpeaker Circular Array with 6 microphones**, and a **Seeed Voice Accessory HAT**. The HAT sits on the Pi's GPIO header, and a flat ribbon cable connects it to the microphone array. The array has 12 RGB LEDs around its perimeter.
 
-The Raspberry Pi runs Raspberry Pi OS with the [`seeed-voicecard` audio drivers](https://github.com/ToniGift/seeed-voicecard). The `seeed-voicecard` fork provides microphone support; the bundled `pixel_ring` Python library controls the LEDs. Connect a monitor, keyboard, and mouse for local setup, or use SSH for remote access.
+The Raspberry Pi runs Raspberry Pi OS with the [`seeed-voicecard` audio drivers](https://github.com/respeaker/seeed-voicecard). The `seeed-voicecard` driver provides microphone support; the bundled `pixel_ring` Python library controls the LEDs. Connect a monitor, keyboard, and mouse for local setup, or use SSH for remote access.
 
 ### Project photos
 
@@ -82,7 +94,7 @@ Some boards require LED power to be enabled separately. See the board-specific s
 
 ## Installation
 
-First configure the microphone using the instructions in [ToniGift/seeed-voicecard](https://github.com/ToniGift/seeed-voicecard). If the Raspberry Pi OS image already includes working `seeed-voicecard` drivers, use that existing installation. Enable SPI for LED control and select the Seeed ReSpeaker microphone as the default recording device.
+First configure the microphone using the instructions in [respeaker/seeed-voicecard](https://github.com/respeaker/seeed-voicecard). If the Raspberry Pi OS image already includes working `seeed-voicecard` drivers, use that existing installation. Enable SPI for LED control and select the Seeed ReSpeaker microphone as the default recording device.
 
 Then open a terminal in this project directory and install the Python application dependencies:
 
@@ -138,4 +150,4 @@ Wait for the prompt, then say **"red"**, **"blink blue"**, or another command. T
 
 ## Credits and license
 
-Audio input uses [ToniGift/seeed-voicecard](https://github.com/ToniGift/seeed-voicecard), a fork of [respeaker/seeed-voicecard](https://github.com/respeaker/seeed-voicecard). The bundled LED library is based on [Seeed ReSpeaker Pixel Ring](https://github.com/respeaker/pixel_ring). The APA102 driver credits [APA102_Pi](https://github.com/tinue/APA102_Pi). The library's package metadata declares the **GNU General Public License v2 (GPLv2)**.
+Audio input uses the upstream [respeaker/seeed-voicecard](https://github.com/respeaker/seeed-voicecard) drivers. The bundled LED library is based on [Seeed ReSpeaker Pixel Ring](https://github.com/respeaker/pixel_ring). The APA102 driver credits [APA102_Pi](https://github.com/tinue/APA102_Pi). The library's package metadata declares the **GNU General Public License v2 (GPLv2)**.
