@@ -49,15 +49,22 @@ The hardware setup below shows the six-microphone ReSpeaker circular array conne
 
 <img src="docs/images/hardware-setup.jpg" alt="Raspberry Pi with Seeed Voice Accessory HAT connected by ribbon cable to the six-microphone ReSpeaker circular array" width="600">
 
-The following photos show the ring illuminated in purple, blue, red, and green on the actual project hardware.
+### One ring, six colors
 
-| Purple LEDs | Blue LEDs |
-| --- | --- |
-| ![Actual ReSpeaker LED ring illuminated purple](docs/images/led-purple.jpg) | ![Actual ReSpeaker LED ring illuminated blue](docs/images/led-blue.jpg) |
+Speak a color and watch the ring respond. These photographs show six color outputs on the project hardware.
 
-| Red LEDs | Green LEDs |
-| --- | --- |
-| ![Actual ReSpeaker LED ring illuminated red](docs/images/led-red.jpg) | ![Actual ReSpeaker LED ring illuminated green](docs/images/led-green.jpg) |
+<table>
+  <tr>
+    <td align="center" width="33%"><strong>Purple</strong><br><img src="docs/images/led-purple.jpg" alt="ReSpeaker LED ring glowing purple" width="240" height="400"><br><code>Say: purple</code></td>
+    <td align="center" width="33%"><strong>Blue</strong><br><img src="docs/images/led-blue.jpg" alt="ReSpeaker LED ring glowing blue" width="240" height="400"><br><code>Say: blue</code></td>
+    <td align="center" width="33%"><strong>Red</strong><br><img src="docs/images/led-red.jpg" alt="ReSpeaker LED ring glowing red" width="240" height="400"><br><code>Say: red</code></td>
+  </tr>
+  <tr>
+    <td align="center" width="33%"><strong>Green</strong><br><img src="docs/images/led-green.jpg" alt="ReSpeaker LED ring glowing green" width="240" height="400"><br><code>Say: green</code></td>
+    <td align="center" width="33%"><strong>Orange</strong><br><img src="docs/images/led-orange.jpg" alt="ReSpeaker LED ring glowing warm amber-orange" width="240" height="400"><br><code>Say: orange</code></td>
+    <td align="center" width="33%"><strong>White</strong><br><img src="docs/images/led-white.jpg" alt="ReSpeaker LED ring glowing white with a pink-purple cast in the photograph" width="240" height="400"><br><code>Say: white</code></td>
+  </tr>
+</table>
 
 ### Hardware and software
 
